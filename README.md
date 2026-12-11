@@ -635,6 +635,8 @@ After checking out the repo, run `bin/setup` to install dependencies. Then, run 
 
 If you use the [d3mlabs dev tool](https://github.com/d3mlabs/dev), `dev up` provisions the pinned Ruby (see `.ruby-version`) with a per-project shadowenv, and `dev test` runs the suite — plain Bundler as above works just as well.
 
+The gem's dependencies are declared in `dependencies.rb`: the `runtime` group is what the gem runs on, the other groups are this repo's tooling. `dev deps update` renders them into the two `# dev:…` regions of `rspock.gemspec` (dependencies and files), writes `Gemfile`, and locks `Gemfile.lock`; all three are committed, so `bundle install` and `gem build rspock.gemspec` need no dev. To add or move a dependency, edit `dependencies.rb` and run `dev deps update`; everything in the gemspec outside the regions is edited by hand.
+
 To install this gem onto your local machine, run `bundle exec rake install`.
 
 ## Releasing a New Version
