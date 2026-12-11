@@ -1,4 +1,21 @@
 name: rspock
+# The gem is a target (dev#941): `dev deps update` maintains the
+# `# dev:dependencies` and `# dev:files` regions of rspock.gemspec from the
+# runtime group and the files below, writes the Gemfile, and locks
+# Gemfile.lock with CHECKSUMS. Contributors without dev run the committed
+# renders: `bundle install`, `gem build rspock.gemspec`.
+targets:
+  rspock:
+    desc: The rspock gem (lib, the agent skill, LICENSE, README, CHANGELOG)
+    deps: [runtime]
+    packager:
+      rubygem:
+        files:
+          - /lib
+          - /skills
+          - /LICENSE.txt
+          - /README.md
+          - /CHANGELOG.md
 commands:
   up:
     desc: Install gems

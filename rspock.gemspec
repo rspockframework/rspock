@@ -14,17 +14,23 @@ Gem::Specification.new do |spec|
   spec.description   = spec.summary
   spec.homepage      = 'https://github.com/rspockframework/rspock'
   spec.license       = "MIT"
-  spec.files         = `git ls-files -z`.split("\x0").reject do |f|
-    f.match(%r{^(test|spec|features)/})
-  end
+  # dev:files
+  rules = [["lib", true], ["lib/**/*", true], ["skills", true], ["skills/**/*", true], ["LICENSE.txt", true], ["LICENSE.txt/**/*", true], ["README.md", true], ["README.md/**/*", true], ["CHANGELOG.md", true], ["CHANGELOG.md/**/*", true]]
+  spec.files = Dir.glob("**/*", File::FNM_DOTMATCH, base: __dir__).select do |path|
+    File.file?(File.join(__dir__, path)) &&
+      rules.reduce(false) { |kept, (glob, keep)| File.fnmatch?(glob, path, File::FNM_PATHNAME | File::FNM_DOTMATCH) ? keep : kept }
+  end.sort
+  # dev:end
   spec.bindir        = "exe"
   spec.executables   = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
   spec.required_ruby_version = '>= 3.3'
 
-  # Runtime dependencies
-  # parser and unparser are used only through ast_transform, which owns their floors.
-  spec.add_runtime_dependency "ast_transform", "~> 3.0"
-  spec.add_runtime_dependency "minitest", "~> 5.0"
-  spec.add_runtime_dependency "mocha", ">= 1.0"
+  # Runtime dependencies: the `runtime` group of dependencies.rb, rendered
+  # by `dev deps update`.
+  # dev:dependencies
+  spec.add_dependency "ast_transform", ">= 3.0.0", "< 4.0.0"
+  spec.add_dependency "minitest", ">= 5.0.0", "< 6.0.0"
+  spec.add_dependency "mocha", ">= 1.0"
+  # dev:end
 end
