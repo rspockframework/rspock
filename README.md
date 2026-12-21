@@ -1,6 +1,4 @@
 [![CI](https://github.com/rspockframework/rspock/actions/workflows/ci.yml/badge.svg)](https://github.com/rspockframework/rspock/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/rspockframework/rspock/branch/master/graph/badge.svg)](https://codecov.io/gh/rspockframework/rspock)
-
 # RSpock
 
 RSpock is a testing and specification framework built on top of Minitest. It intends to give back productivity to its users with its incredibly simple yet highly expressive specification language.

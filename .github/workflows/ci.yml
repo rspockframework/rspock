@@ -18,23 +18,33 @@ jobs:
       - run: bundle exec rubocop
       - run: gem build rspock.gemspec
 
+  # Every entry runs the suite. The pinned Ruby (dependencies.rb) runs it
+  # through dev and then judges the branch's added or changed lines against
+  # the LCOV report the suite wrote — the same `dev coverage` a contributor
+  # runs locally. The other entries are plain `bundle exec rake test`, so a
+  # contributor without dev sees the same setup they have.
   test:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         ruby: ['3.3', '3.4', '4.0']
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - uses: ruby/setup-ruby@v1
+      - if: matrix.ruby != '4.0'
+        uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
-      - run: bundle exec rake test
-      - name: Upload coverage to Codecov
-        if: matrix.ruby == '3.3'
-        uses: codecov/codecov-action@v5
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          files: coverage/coverage.json
-          fail_ci_if_error: false
+      - if: matrix.ruby != '4.0'
+        run: bundle exec rake test
+      - if: matrix.ruby == '4.0'
+        uses: d3mlabs/dev/up@main
+      - if: matrix.ruby == '4.0'
+        run: dev test
+      - if: matrix.ruby == '4.0'
+        run: git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
+      - if: matrix.ruby == '4.0'
+        run: dev coverage
