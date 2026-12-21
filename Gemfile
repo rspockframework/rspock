@@ -13,6 +13,7 @@ group :test do
   gem "minitest-reporters", ">= 1.4.0", "< 2.0.0"
   gem "rake", ">= 13.0.0", "< 14.0.0"
   gem "simplecov", ">= 0.22.0", "< 0.23.0"
+  gem "simplecov-lcov", ">= 0.9.0", "< 0.10.0"
 end
 
 group :style do
