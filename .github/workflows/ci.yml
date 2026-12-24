@@ -44,7 +44,9 @@ jobs:
         uses: d3mlabs/dev/up@main
       - if: matrix.ruby == '4.0'
         run: dev test
-      - if: matrix.ruby == '4.0'
+      # The patch gate judges a pull request's lines against main; a push to
+      # main has no patch, and its origin/main moves under a shallow fetch.
+      - if: matrix.ruby == '4.0' && github.event_name == 'pull_request'
         run: git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
-      - if: matrix.ruby == '4.0'
+      - if: matrix.ruby == '4.0' && github.event_name == 'pull_request'
         run: dev coverage
